@@ -1,2 +1,24 @@
-# security-index
-100% passive read-only daily security index auditing 437+ Official Anthropic MCP Registry servers &amp; live A2A peers (Open Deterministic Rubric v1.0.0).
+# ArgonMesh Global MCP & A2A Security Index (`argonmesh/security-index`)
+
+[![Live Index](https://img.shields.io/badge/Live_Index-argonmesh.com%2Findex-0ea5e9?style=flat-square)](https://argonmesh.com/index/)
+[![Open Rubric](https://img.shields.io/badge/Open_Rubric-v1.0.0_Zero_Pay--to--Score-10b981?style=flat-square)](https://github.com/argonmesh/argonmesh-gate/blob/main/RUBRIC.md)
+[![Daily Scan](https://img.shields.io/badge/GitHub_Actions-Daily_Passive_Scan-38bdf8?style=flat-square)](.github/workflows/daily-index-scan.yml)
+
+**100% passive, read-only, deterministic supply-chain security index** auditing public servers from the Official Anthropic MCP Registry (`registry.modelcontextprotocol.io/v0/servers`) and live signed A2A v1.0.1 peers.
+
+- **Browse & Search Live:** https://argonmesh.com/index/
+- **Open Deterministic Rubric (Reproducible Locally):** https://github.com/argonmesh/argonmesh-gate/blob/main/RUBRIC.md
+- **Raw Dataset:** [`data/security-index.json`](data/security-index.json)
+- **GitHub Action CI Gate (`v1.2.0` + SARIF 2.1.0):** https://github.com/marketplace/actions/argonmesh-gate-a2a-hybrid-pqc-conformance
+
+## Zero Pay-to-Score · Maintainer Control
+
+- Zero fuzzing, zero exploit payloads, zero probes sent to third-party servers.
+- Reaching **`Verified A+`** is **100% free** for any maintainer.
+- Need an instant re-scan, A+ badge, or opt-out? Open a [Maintainer Request Issue](../../issues/new/choose) or submit via https://argonmesh.com/index/#opt-out.
+
+## Reproduce Locally
+
+```bash
+python3 -B scanner.py --limit 450 --max-pages 15 --out data/security-index.json
+```

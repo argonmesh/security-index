@@ -1,0 +1,29 @@
+name: Maintainer Re-Scan, Claim A+ Badge, or Opt-Out
+description: Request an immediate re-scan after hardening your manifest, claim a Verified A+ badge, or opt out from the public index.
+title: "[Index]: "
+labels: ["index-maintainer"]
+body:
+  - type: dropdown
+    id: action
+    attributes:
+      label: Action Requested
+      options:
+        - Re-Scan Updated Public Manifest (Free)
+        - Claim Verified A+ Shield Badge
+        - Opt-Out / Remove From Public Index
+    validations:
+      required: true
+  - type: input
+    id: target
+    attributes:
+      label: Indexed MCP Server Name or A2A Origin URL
+      placeholder: "e.g. io.github.org/my-mcp-server or https://agent.example.com"
+    validations:
+      required: true
+  - type: textarea
+    id: notes
+    attributes:
+      label: Verification Link or Notes
+      description: Optional link to updated repository.url, fileSha256 release, or signed AgentCard.
+    validations:
+      required: false
