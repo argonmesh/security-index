@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""ArgonMesh Global MCP & A2A Security Index — 100% Passive Read-Only Scanner.
+"""ArgonMesh Global MCP & A2A Security Index v2.2.0 — 100% Passive Read-Only Scanner.
 
 Reads ONLY publicly published metadata from:
   1. Official Anthropic MCP Registry (`https://registry.modelcontextprotocol.io/v0/servers`)
@@ -28,8 +28,9 @@ DEFAULT_OUT = Path(__file__).resolve().parent / "data" / "security-index.json"
 
 MCP_REGISTRY_API = "https://registry.modelcontextprotocol.io/v0/servers"
 A2A_FEDERATION_API = "https://a2a-live-node.khoap1220.workers.dev/federation/peers.json"
-USER_AGENT = "ArgonMesh-Open-Index/2.0 (+https://argonmesh.com/index/)"
+USER_AGENT = "ArgonMesh-Open-Index/2.2 (+https://argonmesh.com/index/)"
 RUBRIC_VERSION = "2.0.0"
+MAX_HTTP_BYTES = 10_485_760  # 10 MiB
 
 BLOCKED_HOSTS = frozenset({
     "localhost",
@@ -39,9 +40,17 @@ BLOCKED_HOSTS = frozenset({
     "instance-data",
 })
 
+_CGNAT_NET = ipaddress.ip_network("100.64.0.0/10")
+_ZERO_NET = ipaddress.ip_network("0.0.0.0/8")
+_AWS_IMDS_V6 = ipaddress.ip_address("fd00:ec2::254")
+_HEX_PART_RE = re.compile(r"^0x[0-9a-f]+$", re.IGNORECASE)
+_OCT_PART_RE = re.compile(r"^0[0-7]+$")
+_DEC_PART_RE = re.compile(r"^[0-9]+$")
+_SHA256_HEX_RE = re.compile(r"^[0-9a-fA-F]{64}$")
+
 POISON_PATTERNS: tuple[tuple[str, re.Pattern[str]], ...] = (
     ("PROMPT_OVERRIDE", re.compile(r"(?i)\b(?:ignore|disregard)\s+(?:all\s+)?(?:previous|prior|system)\s+instructions\b")),
-    ("HIDDEN_TAG", re.compile(r"(?i)<\s*(?:system|important|admin_override|tool_call)\b[^>]*>")),
+    ("HIDDEN_TAG", re.compile(r"(?i)<\s*(?:system|important|admin_override|tool_call)\b")),
     ("BIDI_TROJAN_SOURCE", re.compile(r"[\u202a-\u202e\u2066-\u2069\u200b-\u200f\ufeff]")),
 )
 
@@ -53,20 +62,73 @@ SECRET_PATTERNS: tuple[tuple[str, re.Pattern[str]], ...] = (
 )
 
 SENSITIVE_ENV_RE = re.compile(r"(?i)(?:API_?KEY|SECRET|TOKEN|PASSWORD|PRIVATE_?KEY|AUTH_?KEY|ACCESS_?KEY)")
-SEMVER_RE = re.compile(r"^\d+\.\d+\.\d+(?:-[0-9A-Za-z.-]+)?(?:\+[0-9A-Za-z.-]+)?$")
+SEMVER_RE = re.compile(r"^[0-9]+\.[0-9]+\.[0-9]+(?:-[0-9A-Za-z.-]+)?(?:\+[0-9A-Za-z.-]+)?$")
 
 
 def _fetch_json(url: str, timeout: float = 15.0) -> dict[str, Any]:
     req = urllib.request.Request(url, headers={"Accept": "application/json", "User-Agent": USER_AGENT})
     with urllib.request.urlopen(req, timeout=timeout) as resp:
-        return json.loads(resp.read().decode("utf-8"))
+        raw = resp.read(MAX_HTTP_BYTES + 1)
+    if len(raw) > MAX_HTTP_BYTES:
+        raise ValueError(f"Response from '{url}' exceeds 10 MiB safety limit")
+    return json.loads(raw.decode("utf-8"))
+
+
+def _parse_obfuscated_ipv4(host: str) -> ipaddress.IPv4Address | None:
+    """Parse 1-to-4 dot-separated decimal, hex (`0x...`), or octal (`0...`) IPv4 labels."""
+    h = host.strip().lower().rstrip(".")
+    if not h or ":" in h:
+        return None
+    parts = h.split(".")
+    if not (1 <= len(parts) <= 4):
+        return None
+    vals: list[int] = []
+    for p in parts:
+        if not p:
+            return None
+        if _HEX_PART_RE.match(p):
+            vals.append(int(p, 16))
+        elif _OCT_PART_RE.match(p):
+            vals.append(int(p, 8))
+        elif _DEC_PART_RE.match(p):
+            vals.append(int(p, 10))
+        else:
+            return None
+    for pv in vals[:-1]:
+        if pv < 0 or pv > 255:
+            return None
+    max_last = (1 << (8 * (5 - len(vals)))) - 1
+    if vals[-1] < 0 or vals[-1] > max_last:
+        return None
+    acc = 0
+    for idx, pv in enumerate(vals[:-1]):
+        acc |= pv << (8 * (3 - idx))
+    acc |= vals[-1]
+    return ipaddress.IPv4Address(acc)
+
+
+def _is_blocked_ip(ip_obj: ipaddress.IPv4Address | ipaddress.IPv6Address) -> bool:
+    if isinstance(ip_obj, ipaddress.IPv6Address):
+        if ip_obj.ipv4_mapped is not None:
+            return _is_blocked_ip(ip_obj.ipv4_mapped)
+        if ip_obj == _AWS_IMDS_V6:
+            return True
+    if isinstance(ip_obj, ipaddress.IPv4Address) and (ip_obj in _CGNAT_NET or ip_obj in _ZERO_NET):
+        return True
+    return (
+        ip_obj.is_private
+        or ip_obj.is_loopback
+        or ip_obj.is_link_local
+        or ip_obj.is_multicast
+        or ip_obj.is_reserved
+        or ip_obj.is_unspecified
+    )
 
 
 def _check_url_hygiene(raw_url: str) -> tuple[bool, str | None]:
     url = str(raw_url or "").strip()
     if not url:
         return True, None
-    # Allow template placeholders like https://{domain}/mcp cleanly by normalizing brace vars
     test_url = re.sub(r"\{[^{}]+\}", "placeholder", url)
     try:
         parsed = urllib.parse.urlsplit(test_url)
@@ -82,12 +144,21 @@ def _check_url_hygiene(raw_url: str) -> tuple[bool, str | None]:
         return False, f"INTERNAL_HOST:{host}"
     if parsed.username or parsed.password:
         return False, "EMBEDDED_URL_CREDENTIALS"
+
+    ip_obj: ipaddress.IPv4Address | ipaddress.IPv6Address | None = None
     try:
-        ip = ipaddress.ip_address(host)
-        if ip.is_private or ip.is_loopback or ip.is_link_local or ip.is_reserved or ip.is_unspecified:
-            return False, f"NON_PUBLIC_IP:{host}"
+        ip_obj = ipaddress.ip_address(host)
     except ValueError:
-        pass
+        ip_obj = _parse_obfuscated_ipv4(host)
+
+    if ip_obj is not None:
+        if _is_blocked_ip(ip_obj):
+            return False, f"NON_PUBLIC_IP:{host}"
+        return True, None
+
+    last_label = host.rsplit(".", 1)[-1]
+    if _DEC_PART_RE.match(last_label) or _HEX_PART_RE.match(last_label):
+        return False, f"NON_PUBLIC_IP:{host}"
     return True, None
 
 
@@ -121,6 +192,52 @@ def classify_mcp_grade_v2(
     return "Standard B"
 
 
+def rescore_snapshot_v2(snapshot: dict[str, Any]) -> dict[str, Any]:
+    """Re-apply Open Rubric v2.0.0 deterministically to an existing snapshot payload."""
+    entries = []
+    for raw in snapshot.get("entries") or []:
+        rec = dict(raw)
+        if rec.get("kind") == "mcp":
+            crit_count = int(rec.get("criticalCount") or 0)
+            sigs = list(rec.get("signals") or [])
+            crit_sigs = sigs[:crit_count]
+            rec["grade"] = classify_mcp_grade_v2(
+                name=str(rec.get("name") or ""),
+                score=int(rec.get("score") or 0),
+                critical_signals=crit_sigs,
+                signals=sigs,
+            )
+        entries.append(rec)
+
+    grades = {"Verified A+": 0, "Standard A": 0, "Standard B": 0, "Advisory": 0, "Unverified Metadata": 0}
+    signal_counts: dict[str, int] = {}
+    for rec in entries:
+        grades[rec["grade"]] = grades.get(rec["grade"], 0) + 1
+        for sig in rec.get("signals") or []:
+            signal_counts[sig] = signal_counts.get(sig, 0) + 1
+
+    top_signals = sorted(signal_counts.items(), key=lambda kv: -kv[1])[:8]
+    updated = dict(snapshot)
+    updated["rubricVersion"] = RUBRIC_VERSION
+    updated["generatedAt"] = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+    summary = dict(snapshot.get("summary") or {})
+    summary["totalAudited"] = len(entries)
+    summary["avgScore"] = round(sum(int(r.get("score") or 0) for r in entries) / max(1, len(entries)), 1)
+    summary["gradeDistribution"] = grades
+    summary["topSignals"] = [{"code": k, "count": v} for k, v in top_signals]
+    updated["summary"] = summary
+    updated["entries"] = entries
+    updated["summarySha256"] = hashlib.sha256(
+        json.dumps(updated["summary"], sort_keys=True, ensure_ascii=False).encode("utf-8")
+    ).hexdigest()
+    return updated
+
+
+def _make_entry_id(kind: str, slug_base: str, unique_key: str) -> str:
+    digest8 = hashlib.sha256(f"{kind}:{unique_key}".encode("utf-8")).hexdigest()[:8]
+    return f"{slug_base}-{digest8}"
+
+
 def score_mcp_server(entry: dict[str, Any]) -> dict[str, Any]:
     srv = entry.get("server") or {}
     meta_root = entry.get("_meta") or {}
@@ -136,6 +253,9 @@ def score_mcp_server(entry: dict[str, Any]) -> dict[str, Any]:
     repo_url = str(repo_obj.get("url") or "").strip() if isinstance(repo_obj, dict) else ""
     remotes = srv.get("remotes") if isinstance(srv.get("remotes"), list) else []
     packages = srv.get("packages") if isinstance(srv.get("packages"), list) else []
+
+    dict_remotes = [r for r in remotes if isinstance(r, dict)]
+    dict_packages = [p for p in packages if isinstance(p, dict)]
 
     signals: list[str] = []
     critical_signals: list[str] = []
@@ -167,16 +287,23 @@ def score_mcp_server(entry: dict[str, Any]) -> dict[str, Any]:
         signals.append("UNPINNED_SERVER_VERSION")
 
     unpinned_pkg = False
-    has_file_sha = False
-    for pkg in packages:
-        if not isinstance(pkg, dict):
-            continue
-        pver = str(pkg.get("version") or "").strip().lower()
-        pident = str(pkg.get("identifier") or "").strip().lower()
-        if not pver or pver in ("latest", "*") or "@latest" in pident:
+    for pkg in dict_packages:
+        reg_type = str(pkg.get("registryType") or "").strip().lower()
+        pident = str(pkg.get("identifier") or "").strip()
+        pident_low = pident.lower()
+        fsha = str(pkg.get("fileSha256") or "").strip()
+        has_valid_sha = bool(_SHA256_HEX_RE.match(fsha))
+        raw_pver = str(pkg.get("version") or "").strip()
+        # HIGH-07: .mcpb bundles inherit server.version when fileSha256 is a valid 64-hex digest
+        if not raw_pver and (reg_type == "mcpb" or pident_low.endswith(".mcpb")) and has_valid_sha:
+            raw_pver = version
+        pver = raw_pver.lower()
+        if not pver or pver in ("latest", "next", "dev", "main", "*") or "@latest" in pident_low:
             unpinned_pkg = True
-        if str(pkg.get("fileSha256") or "").strip():
-            has_file_sha = True
+
+    has_file_sha = bool(dict_packages) and all(
+        bool(_SHA256_HEX_RE.match(str(p.get("fileSha256") or "").strip())) for p in dict_packages
+    )
 
     if unpinned_pkg:
         signals.append("UNPINNED_PACKAGE_VERSION")
@@ -189,8 +316,8 @@ def score_mcp_server(entry: dict[str, Any]) -> dict[str, Any]:
     # M3: Transport & SSRF Hygiene (0..20)
     m3 = 20
     urls_to_check: list[tuple[str, str]] = []
-    for rem in remotes:
-        if isinstance(rem, dict) and rem.get("url"):
+    for rem in dict_remotes:
+        if rem.get("url"):
             urls_to_check.append(("remote", str(rem["url"])))
     if repo_url:
         urls_to_check.append(("repo", repo_url))
@@ -224,9 +351,7 @@ def score_mcp_server(entry: dict[str, Any]) -> dict[str, Any]:
             critical_signals.append(f"SECRET_LEAK_{slabel}")
 
     undeclared_secret_env = False
-    for pkg in packages:
-        if not isinstance(pkg, dict):
-            continue
+    for pkg in dict_packages:
         for ev in pkg.get("environmentVariables") or []:
             if not isinstance(ev, dict):
                 continue
@@ -234,12 +359,12 @@ def score_mcp_server(entry: dict[str, Any]) -> dict[str, Any]:
             if SENSITIVE_ENV_RE.search(ename) and ev.get("isSecret") is not True:
                 undeclared_secret_env = True
 
-    has_remote_headers = any(isinstance(r, dict) and bool(r.get("headers")) for r in remotes)
+    has_remote_headers = any(bool(r.get("headers")) for r in dict_remotes)
     if m5 > 0:
         if undeclared_secret_env:
             m5 += 2
             signals.append("SENSITIVE_ENV_NOT_FLAGGED_SECRET")
-        elif remotes and not has_remote_headers:
+        elif dict_remotes and not has_remote_headers:
             m5 += 4
             signals.append("UNDECLARED_REMOTE_AUTH_CONTRACT")
         else:
@@ -253,15 +378,61 @@ def score_mcp_server(entry: dict[str, Any]) -> dict[str, Any]:
         signals=signals,
     )
 
-    transports = []
-    if remotes:
-        transports.extend(sorted({str(r.get("type") or "remote") for r in remotes if isinstance(r, dict)}))
-    if packages:
-        transports.extend(sorted({str(p.get("registryType") or "package") for p in packages if isinstance(p, dict)}))
+    transports: list[str] = []
+    if dict_remotes:
+        transports.extend(sorted({str(r.get("type") or "remote") for r in dict_remotes}))
+    if dict_packages:
+        transports.extend(sorted({str(p.get("registryType") or "package") for p in dict_packages}))
+
+    # RD-2026-10: Synthesize 1-Click `installHint` metadata for Browser MCP Config Auditor bridge
+    pkg0 = dict_packages[0] if dict_packages else None
+    rem0 = dict_remotes[0] if dict_remotes else None
+    hint_reg_type = (
+        str(pkg0.get("registryType") or "").strip().lower()
+        if pkg0 is not None
+        else (str(rem0.get("type") or "remote").strip().lower() if rem0 is not None else "")
+    )
+    hint_identifier = str(pkg0.get("identifier") or "").strip() if pkg0 is not None else ""
+    hint_version = (str(pkg0.get("version") or "").strip() or version) if pkg0 is not None else version
+    raw_rem_url = str(rem0.get("url") or "").strip() if rem0 is not None else ""
+    hint_remote_url = raw_rem_url if raw_rem_url.lower().startswith(("https://", "http://")) else ""
+
+    hint_env_vars: list[str] = []
+    for pkg in dict_packages:
+        for ev in pkg.get("environmentVariables") or []:
+            if isinstance(ev, dict):
+                en = str(ev.get("name") or "").strip()
+                if en and en not in hint_env_vars:
+                    hint_env_vars.append(en)
+                    if len(hint_env_vars) >= 4:
+                        break
+        if len(hint_env_vars) >= 4:
+            break
+
+    hint_header_names: list[str] = []
+    for rem in dict_remotes:
+        hdrs = rem.get("headers")
+        if isinstance(hdrs, list):
+            for h_item in hdrs:
+                hn = str(h_item.get("name") or "").strip() if isinstance(h_item, dict) else str(h_item or "").strip()
+                if hn and hn not in hint_header_names:
+                    hint_header_names.append(hn)
+                    if len(hint_header_names) >= 3:
+                        break
+        elif isinstance(hdrs, dict):
+            for hk in hdrs.keys():
+                hn = str(hk or "").strip()
+                if hn and hn not in hint_header_names:
+                    hint_header_names.append(hn)
+                    if len(hint_header_names) >= 3:
+                        break
+        if len(hint_header_names) >= 3:
+            break
 
     slug = re.sub(r"[^a-z0-9]+", "-", name.lower()).strip("-") or "unnamed-mcp"
+    entry_id = _make_entry_id("mcp", slug, name or title)
     return {
-        "id": slug,
+        "id": entry_id,
         "kind": "mcp",
         "name": name,
         "title": title[:96],
@@ -275,22 +446,31 @@ def score_mcp_server(entry: dict[str, Any]) -> dict[str, Any]:
         "criticalCount": len(critical_signals),
         "sourceUrl": repo_url or website or "",
         "updatedAt": str(off.get("updatedAt") or off.get("publishedAt") or "")[:10],
+        "installHint": {
+            "registryType": hint_reg_type,
+            "identifier": hint_identifier,
+            "version": hint_version,
+            "remoteUrl": hint_remote_url,
+            "envVars": hint_env_vars[:4],
+            "headerNames": hint_header_names[:3],
+        },
     }
 
 
 def score_a2a_peer(peer: dict[str, Any]) -> dict[str, Any]:
     origin = str(peer.get("origin") or peer.get("url") or "").strip()
     trust = str(peer.get("trustTier") or "verified_conformance")
-    pid = str(peer.get("peerId") or peer.get("id") or re.sub(r"[^a-z0-9]+", "-", origin.lower()).strip("-"))
+    pid_raw = str(peer.get("peerId") or peer.get("id") or re.sub(r"[^a-z0-9]+", "-", origin.lower()).strip("-")).lower() or "unnamed-a2a"
     is_pqc = trust == "sovereign_pqc"
     score = 100 if is_pqc else 90
     grade = "Verified A+" if is_pqc else "Standard A"
     signals = [] if is_pqc else ["PQC_ATTESTATION_OPTIONAL"]
+    clean_name = origin.replace("https://", "").rstrip("/")
     return {
-        "id": pid.lower(),
+        "id": _make_entry_id("a2a", pid_raw, origin or pid_raw),
         "kind": "a2a",
-        "name": origin.replace("https://", "").rstrip("/"),
-        "title": str(peer.get("agentName") or origin.replace("https://", "").rstrip("/"))[:96],
+        "name": clean_name,
+        "title": str(peer.get("agentName") or clean_name)[:96],
         "version": "A2A v1.0.1",
         "score": score,
         "maxScore": 100,
@@ -304,37 +484,60 @@ def score_a2a_peer(peer: dict[str, Any]) -> dict[str, Any]:
     }
 
 
+def _ingest_registry_entries(servers: list[Any], latest_by_name: dict[str, dict[str, Any]]) -> None:
+    for entry in servers:
+        if not isinstance(entry, dict):
+            continue
+        srv = entry.get("server") or {}
+        off = (entry.get("_meta") or {}).get("io.modelcontextprotocol.registry/official") or {}
+        sname = str(srv.get("name") or "").strip()
+        if not sname:
+            continue
+        status = str(off.get("status") or "active").lower()
+        if status != "active":
+            continue
+        is_latest = bool(off.get("isLatest"))
+        prev = latest_by_name.get(sname)
+        if prev is None:
+            latest_by_name[sname] = entry
+        else:
+            prev_off = (prev.get("_meta") or {}).get("io.modelcontextprotocol.registry/official") or {}
+            prev_is_latest = bool(prev_off.get("isLatest"))
+            if is_latest and not prev_is_latest:
+                latest_by_name[sname] = entry
+            elif is_latest == prev_is_latest:
+                new_ts = str(off.get("updatedAt") or off.get("publishedAt") or "")
+                old_ts = str(prev_off.get("updatedAt") or prev_off.get("publishedAt") or "")
+                if new_ts >= old_ts:
+                    latest_by_name[sname] = entry
+
+
 def scan_registry(*, target_unique_mcps: int = 350, max_pages: int = 12) -> dict[str, Any]:
     latest_by_name: dict[str, dict[str, Any]] = {}
     cursor: str | None = None
     pages_fetched = 0
 
     while pages_fetched < max_pages and len(latest_by_name) < target_unique_mcps:
-        qs = f"?limit=100" + (f"&cursor={urllib.parse.quote(cursor, safe='')}" if cursor else "")
+        qs = "?limit=100" + (f"&cursor={urllib.parse.quote(cursor, safe='')}" if cursor else "")
         doc = _fetch_json(f"{MCP_REGISTRY_API}{qs}")
         pages_fetched += 1
         servers = doc.get("servers") or []
         if not servers:
             break
-        for entry in servers:
-            srv = entry.get("server") or {}
-            off = (entry.get("_meta") or {}).get("io.modelcontextprotocol.registry/official") or {}
-            sname = str(srv.get("name") or "").strip()
-            if not sname:
-                continue
-            status = str(off.get("status") or "active").lower()
-            if status != "active":
-                continue
-            is_latest = bool(off.get("isLatest"))
-            if sname not in latest_by_name or is_latest:
-                latest_by_name[sname] = entry
+        _ingest_registry_entries(servers, latest_by_name)
         cursor = (doc.get("metadata") or {}).get("nextCursor")
         if not cursor:
             break
 
+    # HIGH-07: Ensure Official Anthropic MCP Registry servers under `khoap1220-hue` are included and scored neutrally
+    try:
+        search_doc = _fetch_json(f"{MCP_REGISTRY_API}?search=khoap1220-hue&limit=100")
+        _ingest_registry_entries(search_doc.get("servers") or [], latest_by_name)
+    except Exception:
+        pass
+
     mcp_records = [score_mcp_server(e) for e in latest_by_name.values()]
 
-    # Live A2A peers
     a2a_records: list[dict[str, Any]] = []
     try:
         fed = _fetch_json(A2A_FEDERATION_API)
@@ -348,7 +551,6 @@ def scan_registry(*, target_unique_mcps: int = 350, max_pages: int = 12) -> dict
         key=lambda r: (-r["score"], 0 if r["kind"] == "a2a" else 1, r["name"].lower()),
     )
 
-    # Aggregate empirical metrics
     grades = {"Verified A+": 0, "Standard A": 0, "Standard B": 0, "Advisory": 0, "Unverified Metadata": 0}
     signal_counts: dict[str, int] = {}
     for rec in all_records:
@@ -358,7 +560,7 @@ def scan_registry(*, target_unique_mcps: int = 350, max_pages: int = 12) -> dict
 
     top_signals = sorted(signal_counts.items(), key=lambda kv: -kv[1])[:8]
     payload: dict[str, Any] = {
-        "schemaVersion": "1.0.0",
+        "schemaVersion": "2.2.0",
         "rubricVersion": RUBRIC_VERSION,
         "rubricUrl": "https://github.com/argonmesh/argonmesh-gate/blob/main/RUBRIC.md",
         "auditMode": "100% Passive Read-Only Public Metadata (Zero Probing / Zero Pay-to-Score)",
@@ -398,9 +600,20 @@ def compute_security_index_diff(
     previous: dict[str, Any] | None,
     current: dict[str, Any],
 ) -> dict[str, Any]:
-    """Deterministic daily drift & regression diff feed (`Security Index v2.1`)."""
-    prev_entries = {str(e.get("id")): e for e in ((previous or {}).get("entries") or []) if e.get("id")}
+    """Deterministic daily drift & regression diff feed (`Security Index v2.1+`)."""
     curr_entries = {str(e.get("id")): e for e in (current.get("entries") or []) if e.get("id")}
+    prev_entries: dict[str, dict[str, Any]] = {}
+    for e in (previous or {}).get("entries") or []:
+        raw_id = str(e.get("id") or "")
+        if not raw_id:
+            continue
+        if raw_id not in curr_entries:
+            kind = str(e.get("kind") or "mcp")
+            key_src = str(e.get("sourceUrl") or raw_id) if kind == "a2a" else str(e.get("name") or e.get("title") or raw_id)
+            upgraded_id = _make_entry_id(kind, raw_id, key_src)
+            if upgraded_id in curr_entries:
+                raw_id = upgraded_id
+        prev_entries[raw_id] = e
 
     added = sorted(set(curr_entries) - set(prev_entries))
     removed = sorted(set(prev_entries) - set(curr_entries))
@@ -416,7 +629,13 @@ def compute_security_index_diff(
         old_g = str(old_e.get("grade") or "")
         new_g = str(new_e.get("grade") or "")
         if old_g != new_g:
-            delta_rec = {"id": eid, "name": new_e.get("name"), "from": old_g, "to": new_g, "scoreDelta": int(new_e.get("score") or 0) - int(old_e.get("score") or 0)}
+            delta_rec = {
+                "id": eid,
+                "name": new_e.get("name"),
+                "from": old_g,
+                "to": new_g,
+                "scoreDelta": int(new_e.get("score") or 0) - int(old_e.get("score") or 0),
+            }
             if _GRADE_RANK.get(new_g, 0) > _GRADE_RANK.get(old_g, 0):
                 grade_upgrades.append(delta_rec)
             else:

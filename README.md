@@ -9,8 +9,8 @@
 - **Browse & Search Live:** https://argonmesh.com/index/
 - **Instant 5-Second Local `mcp.json` Auditor (Zero Server Upload):** https://argonmesh.com/index/#mcp-auditor
 - **Open Deterministic Rubric v2.0.0 (Reproducible Locally):** https://github.com/argonmesh/argonmesh-gate/blob/main/RUBRIC.md
-- **Raw Dataset:** [`data/security-index.json`](data/security-index.json)
-- **GitHub Action CI Gate (`v1.2.0` + SARIF 2.1.0):** https://github.com/marketplace/actions/argonmesh-gate-a2a-hybrid-pqc-conformance
+- **Raw Dataset (`v2.2.0`):** [`data/security-index.json`](data/security-index.json)
+- **GitHub Action CI Gate (`Gate v1.3.1` + SARIF 2.1.0):** https://github.com/marketplace/actions/argonmesh-gate-a2a-hybrid-pqc-conformance
 
 ## Rubric v2.0.0 Tightening (Community AppSec Feedback)
 
