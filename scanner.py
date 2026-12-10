@@ -385,17 +385,104 @@ def scan_registry(*, target_unique_mcps: int = 350, max_pages: int = 12) -> dict
     return payload
 
 
+_GRADE_RANK = {
+    "Unverified Metadata": 0,
+    "Advisory": 1,
+    "Standard B": 2,
+    "Standard A": 3,
+    "Verified A+": 4,
+}
+
+
+def compute_security_index_diff(
+    previous: dict[str, Any] | None,
+    current: dict[str, Any],
+) -> dict[str, Any]:
+    """Deterministic daily drift & regression diff feed (`Security Index v2.1`)."""
+    prev_entries = {str(e.get("id")): e for e in ((previous or {}).get("entries") or []) if e.get("id")}
+    curr_entries = {str(e.get("id")): e for e in (current.get("entries") or []) if e.get("id")}
+
+    added = sorted(set(curr_entries) - set(prev_entries))
+    removed = sorted(set(prev_entries) - set(curr_entries))
+    grade_upgrades: list[dict[str, Any]] = []
+    grade_downgrades: list[dict[str, Any]] = []
+    new_digests: list[str] = []
+    removed_digests: list[str] = []
+    newly_unpinned: list[str] = []
+
+    for eid in sorted(set(curr_entries) & set(prev_entries)):
+        old_e = prev_entries[eid]
+        new_e = curr_entries[eid]
+        old_g = str(old_e.get("grade") or "")
+        new_g = str(new_e.get("grade") or "")
+        if old_g != new_g:
+            delta_rec = {"id": eid, "name": new_e.get("name"), "from": old_g, "to": new_g, "scoreDelta": int(new_e.get("score") or 0) - int(old_e.get("score") or 0)}
+            if _GRADE_RANK.get(new_g, 0) > _GRADE_RANK.get(old_g, 0):
+                grade_upgrades.append(delta_rec)
+            else:
+                grade_downgrades.append(delta_rec)
+        old_sigs = set(old_e.get("signals") or [])
+        new_sigs = set(new_e.get("signals") or [])
+        if "NO_CRYPTOGRAPHIC_INTEGRITY_HASH" in old_sigs and "NO_CRYPTOGRAPHIC_INTEGRITY_HASH" not in new_sigs:
+            new_digests.append(str(new_e.get("name") or eid))
+        if "NO_CRYPTOGRAPHIC_INTEGRITY_HASH" not in old_sigs and "NO_CRYPTOGRAPHIC_INTEGRITY_HASH" in new_sigs:
+            removed_digests.append(str(new_e.get("name") or eid))
+        if "UNPINNED_PACKAGE_VERSION" not in old_sigs and "UNPINNED_PACKAGE_VERSION" in new_sigs:
+            newly_unpinned.append(str(new_e.get("name") or eid))
+
+    prev_g = ((previous or {}).get("summary") or {}).get("gradeDistribution") or {}
+    curr_g = (current.get("summary") or {}).get("gradeDistribution") or {}
+    grade_delta = {k: int(curr_g.get(k, 0)) - int(prev_g.get(k, 0)) for k in curr_g}
+
+    diff_payload: dict[str, Any] = {
+        "schemaVersion": "2.1.0",
+        "rubricVersion": current.get("rubricVersion", RUBRIC_VERSION),
+        "generatedAt": current.get("generatedAt") or datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+        "previousGeneratedAt": (previous or {}).get("generatedAt"),
+        "previousSummarySha256": (previous or {}).get("summarySha256"),
+        "currentSummarySha256": current.get("summarySha256"),
+        "counts": {
+            "totalCurrent": len(curr_entries),
+            "added": len(added),
+            "removed": len(removed),
+            "gradeUpgrades": len(grade_upgrades),
+            "gradeDowngrades": len(grade_downgrades),
+            "newIntegrityDigests": len(new_digests),
+            "removedIntegrityDigests": len(removed_digests),
+            "newlyUnpinnedPackages": len(newly_unpinned),
+        },
+        "gradeDelta": grade_delta,
+        "addedEndpoints": added[:50],
+        "removedEndpoints": removed[:50],
+        "gradeUpgrades": grade_upgrades[:50],
+        "gradeDowngrades": grade_downgrades[:50],
+        "newIntegrityDigests": new_digests[:50],
+        "removedIntegrityDigests": removed_digests[:50],
+        "newlyUnpinnedPackages": newly_unpinned[:50],
+    }
+    diff_payload["diffSha256"] = hashlib.sha256(
+        json.dumps(diff_payload["counts"], sort_keys=True, ensure_ascii=False).encode("utf-8")
+    ).hexdigest()
+    return diff_payload
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description="ArgonMesh Passive Global MCP & A2A Security Index Scanner")
     parser.add_argument("--limit", type=int, default=350, help="Target unique active MCP servers to index")
     parser.add_argument("--max-pages", type=int, default=15, help="Max pagination calls to official MCP Registry")
     parser.add_argument("--out", type=Path, default=DEFAULT_OUT, help="Output JSON path")
+    parser.add_argument("--diff-out", type=Path, default=None, help="Optional daily drift & regression diff JSON path")
     args = parser.parse_args()
 
+    prev_doc = json.loads(args.out.read_text(encoding="utf-8")) if args.out.exists() else None
     result = scan_registry(target_unique_mcps=args.limit, max_pages=args.max_pages)
     args.out.parent.mkdir(parents=True, exist_ok=True)
     compact_json = json.dumps(result, ensure_ascii=False, separators=(",", ":"))
     args.out.write_text(compact_json + "\n", encoding="utf-8")
+    if args.diff_out is not None:
+        diff_doc = compute_security_index_diff(prev_doc, result)
+        args.diff_out.parent.mkdir(parents=True, exist_ok=True)
+        args.diff_out.write_text(json.dumps(diff_doc, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
 
     s = result["summary"]
     print(
