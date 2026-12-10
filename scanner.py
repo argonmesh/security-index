@@ -6,7 +6,7 @@ Reads ONLY publicly published metadata from:
   2. Live ArgonMesh Signed A2A Federation (`https://a2a-live-node.khoap1220.workers.dev/federation/peers.json`)
 
 Zero fuzzing, zero exploit payloads, zero probes sent to third-party servers.
-Scores every entry deterministically using Open Deterministic Rubric v1.0.0
+Scores every entry deterministically using Open Deterministic Rubric v2.0.0
 (`argonmesh/argonmesh-gate/RUBRIC.md`).
 """
 
@@ -28,8 +28,8 @@ DEFAULT_OUT = Path(__file__).resolve().parent / "data" / "security-index.json"
 
 MCP_REGISTRY_API = "https://registry.modelcontextprotocol.io/v0/servers"
 A2A_FEDERATION_API = "https://a2a-live-node.khoap1220.workers.dev/federation/peers.json"
-USER_AGENT = "ArgonMesh-Open-Index/1.0 (+https://argonmesh.com/index/)"
-RUBRIC_VERSION = "1.0.0"
+USER_AGENT = "ArgonMesh-Open-Index/2.0 (+https://argonmesh.com/index/)"
+RUBRIC_VERSION = "2.0.0"
 
 BLOCKED_HOSTS = frozenset({
     "localhost",
@@ -89,6 +89,36 @@ def _check_url_hygiene(raw_url: str) -> tuple[bool, str | None]:
     except ValueError:
         pass
     return True, None
+
+
+def classify_mcp_grade_v2(
+    *,
+    name: str,
+    score: int,
+    critical_signals: list[str],
+    signals: list[str],
+) -> str:
+    """Deterministic MCP Grade Mapping — Open Rubric v2.0.0."""
+    if not name:
+        return "Unverified Metadata"
+    sig_set = set(signals)
+    missing_integrity = bool(
+        sig_set & {"NO_CRYPTOGRAPHIC_INTEGRITY_HASH", "UNPINNED_PACKAGE_VERSION", "UNPINNED_SERVER_VERSION"}
+    )
+    triple_miss = (
+        ("NO_PUBLIC_SOURCE_REPO" in sig_set)
+        and ("UNDECLARED_REMOTE_AUTH_CONTRACT" in sig_set)
+        and missing_integrity
+    )
+    if critical_signals or score < 65 or triple_miss:
+        return "Advisory"
+    if missing_integrity:
+        return "Standard B"
+    if score >= 95:
+        return "Verified A+"
+    if score >= 82:
+        return "Standard A"
+    return "Standard B"
 
 
 def score_mcp_server(entry: dict[str, Any]) -> dict[str, Any]:
@@ -216,16 +246,12 @@ def score_mcp_server(entry: dict[str, Any]) -> dict[str, Any]:
             m5 += 10
 
     score = m1 + m2 + m3 + m4 + m5
-    if not name:
-        grade = "Unverified Metadata"
-    elif critical_signals or score < 65:
-        grade = "Advisory"
-    elif score >= 95:
-        grade = "Verified A+"
-    elif score >= 82:
-        grade = "Standard A"
-    else:
-        grade = "Standard B"
+    grade = classify_mcp_grade_v2(
+        name=name,
+        score=score,
+        critical_signals=critical_signals,
+        signals=signals,
+    )
 
     transports = []
     if remotes:
