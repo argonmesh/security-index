@@ -1,14 +1,14 @@
 {
   "schemaVersion": "2.1.0",
   "rubricVersion": "2.0.0",
-  "generatedAt": "2026-12-11T12:46:23Z",
-  "previousGeneratedAt": "2026-12-10T12:45:15Z",
-  "previousSummarySha256": "0d5e64aabdaeff3c2b640b8df5718ddc35beee876c6765da9c92555f46de7bf6",
-  "currentSummarySha256": "1dbea4610f634fffedd09842365daaa6a2e3d4ad3e9c5bc38f16f6fd08cbbce4",
+  "generatedAt": "2026-12-12T12:56:35Z",
+  "previousGeneratedAt": "2026-12-11T12:46:23Z",
+  "previousSummarySha256": "1dbea4610f634fffedd09842365daaa6a2e3d4ad3e9c5bc38f16f6fd08cbbce4",
+  "currentSummarySha256": "73a0dd4539a008cad26761e4199a2879af1fa77733199a91bde624cca1f803b0",
   "counts": {
     "totalCurrent": 501,
-    "added": 3,
-    "removed": 7,
+    "added": 5,
+    "removed": 5,
     "gradeUpgrades": 0,
     "gradeDowngrades": 0,
     "newIntegrityDigests": 0,
@@ -18,28 +18,28 @@
   "gradeDelta": {
     "Verified A+": 0,
     "Standard A": 0,
-    "Standard B": -1,
-    "Advisory": -3,
+    "Standard B": 0,
+    "Advisory": 0,
     "Unverified Metadata": 0
   },
   "addedEndpoints": [
-    "ag-rainbow-swap-5ea3e900",
-    "ai-a7s-a7s-2e0eeb0f",
-    "ai-assetmonkey-game-assets-f5ed83f4"
+    "ai-adequata-axolotl-agent-api-2e92add1",
+    "ai-artister-artister-76248750",
+    "ai-ausvector-mcp-8332e12d",
+    "ai-awardy-awardy-cebcafe1",
+    "ai-axyome-xm-e17b302f"
   ],
   "removedEndpoints": [
-    "ai-bareun-bareun-ff66c66a",
-    "ai-baseedgelabs-account-a9e57798",
-    "ai-baseedgelabs-catalog-8730a050",
-    "ai-baselight-baselight-32f38cd8",
-    "ai-baseray-baseray-5d7a99e3",
-    "ai-basethread-basethread-efe9adf8",
-    "ai-bassethound-bassethound-a4f121cc"
+    "ai-ballotdata-mcp-75eb8bef",
+    "ai-bamf-bamf-4070dfe6",
+    "ai-bananabread-bananabread-b103782f",
+    "ai-bankee-inferventis-mcp-f81bd977",
+    "ai-bankrolled-agent-hub-1bbcf92d"
   ],
   "gradeUpgrades": [],
   "gradeDowngrades": [],
   "newIntegrityDigests": [],
   "removedIntegrityDigests": [],
   "newlyUnpinnedPackages": [],
-  "diffSha256": "59a7b8e7eca031c534a64e8462d299250bf0b46a39179d95d3450b4eb58686ed"
+  "diffSha256": "8c55cef53aaa028cc2d59b168eb3f59fd6446bcfe44474e649efb521ca48ac17"
 }
