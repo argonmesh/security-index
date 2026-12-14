@@ -1,16 +1,16 @@
 {
   "schemaVersion": "2.1.0",
   "rubricVersion": "2.0.0",
-  "generatedAt": "2026-12-13T10:44:40Z",
-  "previousGeneratedAt": "2026-12-12T12:56:35Z",
-  "previousSummarySha256": "73a0dd4539a008cad26761e4199a2879af1fa77733199a91bde624cca1f803b0",
-  "currentSummarySha256": "fe086c00530719e6b5307c8f4b9c1fe14e20bdb342442446c834efe3168a9994",
+  "generatedAt": "2026-12-14T11:30:37Z",
+  "previousGeneratedAt": "2026-12-13T10:44:40Z",
+  "previousSummarySha256": "fe086c00530719e6b5307c8f4b9c1fe14e20bdb342442446c834efe3168a9994",
+  "currentSummarySha256": "bc3da11141cc0a56fd70d9f7b1633305acddca4e8eceb0c3a7a9a94d9323bfeb",
   "counts": {
-    "totalCurrent": 496,
-    "added": 2,
-    "removed": 7,
-    "gradeUpgrades": 0,
-    "gradeDowngrades": 0,
+    "totalCurrent": 492,
+    "added": 6,
+    "removed": 10,
+    "gradeUpgrades": 1,
+    "gradeDowngrades": 1,
     "newIntegrityDigests": 0,
     "removedIntegrityDigests": 0,
     "newlyUnpinnedPackages": 0
@@ -18,27 +18,50 @@
   "gradeDelta": {
     "Verified A+": 0,
     "Standard A": 0,
-    "Standard B": -1,
-    "Advisory": -4,
+    "Standard B": 3,
+    "Advisory": -7,
     "Unverified Metadata": 0
   },
   "addedEndpoints": [
-    "ai-actionplane-mcp-2f4c3a80",
-    "ai-article11-public-readonly-9bf234be"
+    "ai-ablion-ablion-zdr-mcp-c37443a7",
+    "ai-agentpublish-agentpublish-c82f783d",
+    "ai-anosys-mcp-0369c99b",
+    "ai-arcopolis-arcopolis-e4ab15a1",
+    "ai-avaloncompany-ai-search-geo-auditor-03b8ee4f",
+    "ai-avaloncompany-prompt-injection-rag-crawler-25445107"
   ],
   "removedEndpoints": [
-    "ai-b77-time-17bee376",
-    "ai-b77-web-analytics-5f4f20ed",
-    "ai-backcrm-backcrm-700fd5cd",
-    "ai-backengine-backengine-mcp-54e52ea8",
-    "ai-backrow-backrow-0151dd7f",
-    "ai-bakedbot-bakedbot-distribution-77f4019e",
-    "ai-balancos-mcp-d67d59b6"
+    "ai-b77-feedback-63506631",
+    "ai-b77-file-storage-8ee996ba",
+    "ai-b77-google-ads-76a59f04",
+    "ai-b77-google-news-f75e7311",
+    "ai-b77-google-search-console-862f12e0",
+    "ai-b77-kinnovis-storage-b660316d",
+    "ai-b77-knowledge-base-74d0a43a",
+    "ai-b77-nightscout-c8fc89f3",
+    "ai-b77-seo-content-factory-14b6b930",
+    "ai-b77-teamwork-b9d2cea1"
   ],
-  "gradeUpgrades": [],
-  "gradeDowngrades": [],
+  "gradeUpgrades": [
+    {
+      "id": "ai-adge-nexus-32191ca0",
+      "name": "ai.adge/nexus",
+      "from": "Advisory",
+      "to": "Standard B",
+      "scoreDelta": 8
+    }
+  ],
+  "gradeDowngrades": [
+    {
+      "id": "ai-arpi-arpi-mcp-12e9177e",
+      "name": "ai.arpi/arpi-mcp",
+      "from": "Standard B",
+      "to": "Advisory",
+      "scoreDelta": -8
+    }
+  ],
   "newIntegrityDigests": [],
   "removedIntegrityDigests": [],
   "newlyUnpinnedPackages": [],
-  "diffSha256": "77775aacd46d39938918b36b699e39224b920338d84daeb8d9a5595431066f46"
+  "diffSha256": "094ae79272f8da5f98697148204197245d94a7f1dd10f831d2d42cda38aee07c"
 }
