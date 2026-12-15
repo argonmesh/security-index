@@ -1,16 +1,16 @@
 {
   "schemaVersion": "2.1.0",
   "rubricVersion": "2.0.0",
-  "generatedAt": "2026-12-14T11:30:37Z",
-  "previousGeneratedAt": "2026-12-13T10:44:40Z",
-  "previousSummarySha256": "fe086c00530719e6b5307c8f4b9c1fe14e20bdb342442446c834efe3168a9994",
-  "currentSummarySha256": "bc3da11141cc0a56fd70d9f7b1633305acddca4e8eceb0c3a7a9a94d9323bfeb",
+  "generatedAt": "2026-12-15T17:34:41Z",
+  "previousGeneratedAt": "2026-12-14T11:30:37Z",
+  "previousSummarySha256": "bc3da11141cc0a56fd70d9f7b1633305acddca4e8eceb0c3a7a9a94d9323bfeb",
+  "currentSummarySha256": "c32a157a6b7198392b28fd8f9748ad1f3b008d4a035d10905255ae0d674dcce0",
   "counts": {
-    "totalCurrent": 492,
-    "added": 6,
-    "removed": 10,
-    "gradeUpgrades": 1,
-    "gradeDowngrades": 1,
+    "totalCurrent": 540,
+    "added": 49,
+    "removed": 1,
+    "gradeUpgrades": 0,
+    "gradeDowngrades": 0,
     "newIntegrityDigests": 0,
     "removedIntegrityDigests": 0,
     "newlyUnpinnedPackages": 0
@@ -18,19 +18,17 @@
   "gradeDelta": {
     "Verified A+": 0,
     "Standard A": 0,
-    "Standard B": 3,
-    "Advisory": -7,
+    "Standard B": 15,
+    "Advisory": 33,
     "Unverified Metadata": 0
   },
   "addedEndpoints": [
-    "ai-ablion-ablion-zdr-mcp-c37443a7",
-    "ai-agentpublish-agentpublish-c82f783d",
-    "ai-anosys-mcp-0369c99b",
-    "ai-arcopolis-arcopolis-e4ab15a1",
-    "ai-avaloncompany-ai-search-geo-auditor-03b8ee4f",
-    "ai-avaloncompany-prompt-injection-rag-crawler-25445107"
-  ],
-  "removedEndpoints": [
+    "ai-1alexander-watchfire-f1361c58",
+    "ai-51studio-studio-a3b43550",
+    "ai-agami-agami-core-44704685",
+    "ai-alison-alison-mcp-b30780da",
+    "ai-almutun-library-0d22f44c",
+    "ai-architecturestudio-architecture-studio-354c4f18",
     "ai-b77-feedback-63506631",
     "ai-b77-file-storage-8ee996ba",
     "ai-b77-google-ads-76a59f04",
@@ -40,28 +38,48 @@
     "ai-b77-knowledge-base-74d0a43a",
     "ai-b77-nightscout-c8fc89f3",
     "ai-b77-seo-content-factory-14b6b930",
-    "ai-b77-teamwork-b9d2cea1"
+    "ai-b77-teamwork-b9d2cea1",
+    "ai-b77-time-17bee376",
+    "ai-b77-web-analytics-5f4f20ed",
+    "ai-backcrm-backcrm-700fd5cd",
+    "ai-backengine-backengine-mcp-54e52ea8",
+    "ai-backrow-backrow-0151dd7f",
+    "ai-bakedbot-bakedbot-distribution-77f4019e",
+    "ai-balancos-mcp-d67d59b6",
+    "ai-ballotdata-mcp-75eb8bef",
+    "ai-bamf-bamf-4070dfe6",
+    "ai-bananabread-bananabread-b103782f",
+    "ai-bankee-inferventis-mcp-f81bd977",
+    "ai-bankrolled-agent-hub-1bbcf92d",
+    "ai-bareun-bareun-ff66c66a",
+    "ai-baseedgelabs-account-a9e57798",
+    "ai-baseedgelabs-catalog-8730a050",
+    "ai-baselight-baselight-32f38cd8",
+    "ai-baseray-baseray-5d7a99e3",
+    "ai-basethread-basethread-efe9adf8",
+    "ai-bassethound-bassethound-a4f121cc",
+    "ai-bazichart-bazichart-mcp-fff5dae4",
+    "ai-bazzly-bazzly-dc5cde30",
+    "ai-bcited-bcited-4ea5b7b3",
+    "ai-beatbandit-beatbandit-1d4474f0",
+    "ai-beatra-beatra-7c86debf",
+    "ai-beatview-beatview-d418c792",
+    "ai-beefi-mcp-edbe28e6",
+    "ai-beevr-beevr-a81c17d6",
+    "ai-beexcellent-excellent-0349b848",
+    "ai-beexcellent-reference-bda65382",
+    "ai-beket-audit-a4e4b832",
+    "ai-beliefstate-investor-research-1878f573",
+    "ai-belo-belo-5efc44f9",
+    "ai-benchgecko-benchgecko-e47fcf25"
   ],
-  "gradeUpgrades": [
-    {
-      "id": "ai-adge-nexus-32191ca0",
-      "name": "ai.adge/nexus",
-      "from": "Advisory",
-      "to": "Standard B",
-      "scoreDelta": 8
-    }
+  "removedEndpoints": [
+    "ai-1alexander-ai-visibility-tracker-82a6c03a"
   ],
-  "gradeDowngrades": [
-    {
-      "id": "ai-arpi-arpi-mcp-12e9177e",
-      "name": "ai.arpi/arpi-mcp",
-      "from": "Standard B",
-      "to": "Advisory",
-      "scoreDelta": -8
-    }
-  ],
+  "gradeUpgrades": [],
+  "gradeDowngrades": [],
   "newIntegrityDigests": [],
   "removedIntegrityDigests": [],
   "newlyUnpinnedPackages": [],
-  "diffSha256": "094ae79272f8da5f98697148204197245d94a7f1dd10f831d2d42cda38aee07c"
+  "diffSha256": "93bde927bb32f5f12fa82539052e84f2db0ab7918e5499cb4db7b68de591d880"
 }
