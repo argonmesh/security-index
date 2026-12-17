@@ -1,14 +1,14 @@
 {
   "schemaVersion": "2.1.0",
   "rubricVersion": "2.0.0",
-  "generatedAt": "2026-12-16T10:33:04Z",
-  "previousGeneratedAt": "2026-12-15T17:34:41Z",
-  "previousSummarySha256": "c32a157a6b7198392b28fd8f9748ad1f3b008d4a035d10905255ae0d674dcce0",
-  "currentSummarySha256": "de1c944fba8ce7b119d48399b95329b6dc6075326a34071d3cdcb802d02d75ea",
+  "generatedAt": "2026-12-17T03:52:02Z",
+  "previousGeneratedAt": "2026-12-16T10:33:04Z",
+  "previousSummarySha256": "de1c944fba8ce7b119d48399b95329b6dc6075326a34071d3cdcb802d02d75ea",
+  "currentSummarySha256": "b091f61327562c4b31516de2b384f37515fe73476d1b93d1f1cb7cb2b09d2851",
   "counts": {
-    "totalCurrent": 540,
-    "added": 3,
-    "removed": 3,
+    "totalCurrent": 536,
+    "added": 7,
+    "removed": 11,
     "gradeUpgrades": 0,
     "gradeDowngrades": 0,
     "newIntegrityDigests": 0,
@@ -18,24 +18,36 @@
   "gradeDelta": {
     "Verified A+": 0,
     "Standard A": 0,
-    "Standard B": -2,
-    "Advisory": 2,
+    "Standard B": -1,
+    "Advisory": -3,
     "Unverified Metadata": 0
   },
   "addedEndpoints": [
-    "ae-hirevana-hirevana-7ae1fce5",
-    "ai-14all-14all-4dd7b940",
-    "ai-agami-public-data-e9931171"
+    "ai-adplay-maker-76881edf",
+    "ai-adplay-research-14a173d3",
+    "ai-ainativeoperators-design-hub-01f8ab27",
+    "ai-aircaps-docs-84790b1b",
+    "ai-airshelf-mcp-toolbox-326184a8",
+    "ai-amz666-amz666-mcp-d5aa6505",
+    "ai-aureality-mcp-69b4cb0e"
   ],
   "removedEndpoints": [
-    "ai-beliefstate-investor-research-1878f573",
-    "ai-belo-belo-5efc44f9",
-    "ai-benchgecko-benchgecko-e47fcf25"
+    "ai-bazichart-bazichart-mcp-fff5dae4",
+    "ai-bazzly-bazzly-dc5cde30",
+    "ai-bcited-bcited-4ea5b7b3",
+    "ai-beatbandit-beatbandit-1d4474f0",
+    "ai-beatra-beatra-7c86debf",
+    "ai-beatview-beatview-d418c792",
+    "ai-beefi-mcp-edbe28e6",
+    "ai-beevr-beevr-a81c17d6",
+    "ai-beexcellent-excellent-0349b848",
+    "ai-beexcellent-reference-bda65382",
+    "ai-beket-audit-a4e4b832"
   ],
   "gradeUpgrades": [],
   "gradeDowngrades": [],
   "newIntegrityDigests": [],
   "removedIntegrityDigests": [],
   "newlyUnpinnedPackages": [],
-  "diffSha256": "90ca0a3c64f97a8b13ecb380d713ab468238abc1b935e9da3b4a159e33da67ce"
+  "diffSha256": "0f09076071184f1fd4bdb23dd70182051a68f918d488311c32e7e27badc74623"
 }
