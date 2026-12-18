@@ -1,14 +1,14 @@
 {
   "schemaVersion": "2.1.0",
   "rubricVersion": "2.0.0",
-  "generatedAt": "2026-12-17T03:52:02Z",
-  "previousGeneratedAt": "2026-12-16T10:33:04Z",
-  "previousSummarySha256": "de1c944fba8ce7b119d48399b95329b6dc6075326a34071d3cdcb802d02d75ea",
-  "currentSummarySha256": "b091f61327562c4b31516de2b384f37515fe73476d1b93d1f1cb7cb2b09d2851",
+  "generatedAt": "2026-12-18T03:08:40Z",
+  "previousGeneratedAt": "2026-12-17T03:52:02Z",
+  "previousSummarySha256": "b091f61327562c4b31516de2b384f37515fe73476d1b93d1f1cb7cb2b09d2851",
+  "currentSummarySha256": "7f4f26dc953ccb64df764ff26449f95bca00de034cd386eae2104e1ce19a2129",
   "counts": {
-    "totalCurrent": 536,
-    "added": 7,
-    "removed": 11,
+    "totalCurrent": 537,
+    "added": 3,
+    "removed": 2,
     "gradeUpgrades": 0,
     "gradeDowngrades": 0,
     "newIntegrityDigests": 0,
@@ -19,35 +19,22 @@
     "Verified A+": 0,
     "Standard A": 0,
     "Standard B": -1,
-    "Advisory": -3,
+    "Advisory": 2,
     "Unverified Metadata": 0
   },
   "addedEndpoints": [
-    "ai-adplay-maker-76881edf",
-    "ai-adplay-research-14a173d3",
-    "ai-ainativeoperators-design-hub-01f8ab27",
-    "ai-aircaps-docs-84790b1b",
-    "ai-airshelf-mcp-toolbox-326184a8",
-    "ai-amz666-amz666-mcp-d5aa6505",
-    "ai-aureality-mcp-69b4cb0e"
+    "ai-automater-automater-cloud-8d49b569",
+    "ai-bakeragent-baker-c1a636cf",
+    "ai-bankanalysis-bankanalysis-3ecc4573"
   ],
   "removedEndpoints": [
-    "ai-bazichart-bazichart-mcp-fff5dae4",
-    "ai-bazzly-bazzly-dc5cde30",
-    "ai-bcited-bcited-4ea5b7b3",
-    "ai-beatbandit-beatbandit-1d4474f0",
-    "ai-beatra-beatra-7c86debf",
-    "ai-beatview-beatview-d418c792",
-    "ai-beefi-mcp-edbe28e6",
-    "ai-beevr-beevr-a81c17d6",
-    "ai-beexcellent-excellent-0349b848",
-    "ai-beexcellent-reference-bda65382",
-    "ai-beket-audit-a4e4b832"
+    "ai-basethread-basethread-efe9adf8",
+    "ai-bassethound-bassethound-a4f121cc"
   ],
   "gradeUpgrades": [],
   "gradeDowngrades": [],
   "newIntegrityDigests": [],
   "removedIntegrityDigests": [],
   "newlyUnpinnedPackages": [],
-  "diffSha256": "0f09076071184f1fd4bdb23dd70182051a68f918d488311c32e7e27badc74623"
+  "diffSha256": "7f4e4e3147d6d0136217b0512bc5ab1c146748efaa14d929caa38486f5388c79"
 }
