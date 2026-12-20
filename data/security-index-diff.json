@@ -1,16 +1,16 @@
 {
   "schemaVersion": "2.1.0",
   "rubricVersion": "2.0.0",
-  "generatedAt": "2026-12-19T03:01:49Z",
-  "previousGeneratedAt": "2026-12-18T03:08:40Z",
-  "previousSummarySha256": "7f4f26dc953ccb64df764ff26449f95bca00de034cd386eae2104e1ce19a2129",
-  "currentSummarySha256": "2d11144ed6baa6f9450bf714e84cca92daa0e9d2a5154bcb2670a7f76a538e05",
+  "generatedAt": "2026-12-20T02:47:55Z",
+  "previousGeneratedAt": "2026-12-19T03:01:49Z",
+  "previousSummarySha256": "2d11144ed6baa6f9450bf714e84cca92daa0e9d2a5154bcb2670a7f76a538e05",
+  "currentSummarySha256": "bc7b8f2d571633f7978ea4305d1046e4e836d104d37e7e141344d464ab5cb2e0",
   "counts": {
-    "totalCurrent": 535,
-    "added": 3,
-    "removed": 5,
+    "totalCurrent": 533,
+    "added": 4,
+    "removed": 6,
     "gradeUpgrades": 0,
-    "gradeDowngrades": 1,
+    "gradeDowngrades": 0,
     "newIntegrityDigests": 0,
     "removedIntegrityDigests": 0,
     "newlyUnpinnedPackages": 0
@@ -18,34 +18,28 @@
   "gradeDelta": {
     "Verified A+": 0,
     "Standard A": 0,
-    "Standard B": -3,
-    "Advisory": 1,
+    "Standard B": -2,
+    "Advisory": 0,
     "Unverified Metadata": 0
   },
   "addedEndpoints": [
-    "academy-careercopilot-career-co-pilot-51c0b0eb",
-    "ai-01010101-switchcheck-fe9a26bf",
-    "ai-01010101-tools-capability-map-4cba07ac"
+    "ac-colleague-meeting-polls-eaa16f87",
+    "ae-wevalue-wevalue-ai-1cfbb638",
+    "aero-vibe-vibe-talk-c49993e1",
+    "ai-agentspeaks-agentspeaks-04541338"
   ],
   "removedEndpoints": [
-    "ai-bareun-bareun-ff66c66a",
-    "ai-baseedgelabs-account-a9e57798",
-    "ai-baseedgelabs-catalog-8730a050",
-    "ai-baselight-baselight-32f38cd8",
-    "ai-baseray-baseray-5d7a99e3"
+    "ai-ballotdata-mcp-75eb8bef",
+    "ai-bamf-bamf-4070dfe6",
+    "ai-bananabread-bananabread-b103782f",
+    "ai-bankanalysis-bankanalysis-3ecc4573",
+    "ai-bankee-inferventis-mcp-f81bd977",
+    "ai-bankrolled-agent-hub-1bbcf92d"
   ],
   "gradeUpgrades": [],
-  "gradeDowngrades": [
-    {
-      "id": "ai-bankrolled-agent-hub-1bbcf92d",
-      "name": "ai.bankrolled/agent-hub",
-      "from": "Standard B",
-      "to": "Advisory",
-      "scoreDelta": -8
-    }
-  ],
+  "gradeDowngrades": [],
   "newIntegrityDigests": [],
   "removedIntegrityDigests": [],
   "newlyUnpinnedPackages": [],
-  "diffSha256": "b225eda4c1ede6d0ae65b5dea0f58d80cc2725d4e663aa6e3bbdf95b0ba8edd3"
+  "diffSha256": "2af5dfbb77fb72c08dbe9e52b9da1f66b40658aac178c16ed32394deed14daba"
 }
