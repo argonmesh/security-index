@@ -6,7 +6,7 @@ body:
   - type: markdown
     attributes:
       value: |
-        Free **1–2 slots/month** coordinated security review for **External A2A Leaderboard `#1–#10`** endpoints (`argonmesh.com/index/a2a/`).
+        Free **1–2 slots/month** coordinated security review for **External A2A Leaderboard `#1–#10`** endpoints that clear **ALL 6 Hard Gates** (`Rank #1–#10`, `Score >= 95/100`, `JWS signatures`, `Live jwks.json`, `HSTS >= 1yr`, `M4=15/15 & M5=15/15`, zero criticals, zero PQC penalty).
         **Strict Safe Harbor:** ArgonMesh NEVER fuzzes or tests unapproved production servers. Testing is limited strictly to **public source repositories** and/or **isolated local/Docker/staging targets** you authorize below.
         All findings are delivered **privately** (GitHub Security Advisory or security email) under a **90-day Coordinated Disclosure** policy.
   - type: input
