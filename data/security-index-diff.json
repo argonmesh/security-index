@@ -1,44 +1,352 @@
 {
   "schemaVersion": "2.1.0",
-  "rubricVersion": "2.0.0",
-  "generatedAt": "2026-12-21T03:03:30Z",
-  "previousGeneratedAt": "2026-12-20T02:47:55Z",
-  "previousSummarySha256": "bc7b8f2d571633f7978ea4305d1046e4e836d104d37e7e141344d464ab5cb2e0",
-  "currentSummarySha256": "b395091de8ecbd31f2255a7920f5f07658de93ffb884859caf67080a2208a60e",
+  "rubricVersion": "2.0.0 (MCP) / 3.0.0 (Fair External A2A)",
+  "generatedAt": "2026-12-21T08:31:35Z",
+  "previousGeneratedAt": "2026-12-21T07:35:42Z",
+  "previousSummarySha256": "542b51d2ecc1f765c2e70bf2610bd393bd67648d15d8b15e537d53a226d97bcd",
+  "currentSummarySha256": "16ef62776e901f9037ac88efc0491fcaca1649a821204de9836fe4f377f9af90",
   "counts": {
-    "totalCurrent": 532,
-    "added": 4,
-    "removed": 5,
-    "gradeUpgrades": 0,
-    "gradeDowngrades": 0,
+    "totalCurrent": 717,
+    "added": 104,
+    "removed": 2,
+    "gradeUpgrades": 3,
+    "gradeDowngrades": 2,
     "newIntegrityDigests": 0,
     "removedIntegrityDigests": 0,
     "newlyUnpinnedPackages": 0
   },
   "gradeDelta": {
     "Verified A+": 0,
-    "Standard A": 0,
-    "Standard B": 0,
-    "Advisory": -1,
+    "Standard A": 1,
+    "Standard B": 40,
+    "Advisory": 61,
     "Unverified Metadata": 0
   },
   "addedEndpoints": [
+    "ac-colleague-meeting-polls-eaa16f87",
+    "academy-careercopilot-career-co-pilot-51c0b0eb",
+    "ae-hirevana-hirevana-7ae1fce5",
+    "ae-wevalue-wevalue-ai-1cfbb638",
+    "aero-vibe-vibe-talk-c49993e1",
+    "ag-rainbow-swap-5ea3e900",
+    "ai-01010101-switchcheck-fe9a26bf",
+    "ai-01010101-tools-capability-map-4cba07ac",
+    "ai-14all-14all-4dd7b940",
+    "ai-1alexander-watchfire-f1361c58",
+    "ai-51studio-studio-a3b43550",
+    "ai-a7s-a7s-2e0eeb0f",
+    "ai-ablion-ablion-zdr-mcp-c37443a7",
+    "ai-actionplane-mcp-2f4c3a80",
+    "ai-adequata-axolotl-agent-api-2e92add1",
+    "ai-adplay-maker-76881edf",
+    "ai-adplay-research-14a173d3",
+    "ai-agami-agami-core-44704685",
+    "ai-agami-public-data-e9931171",
+    "ai-agentpublish-agentpublish-c82f783d",
+    "ai-agentspeaks-agentspeaks-04541338",
+    "ai-ainativeoperators-design-hub-01f8ab27",
+    "ai-aircaps-docs-84790b1b",
+    "ai-airshelf-mcp-toolbox-326184a8",
+    "ai-aivideomaker-ai-video-maker-6a8dbe6d",
+    "ai-alison-alison-mcp-b30780da",
     "ai-allgas-mcp-e57dffa6",
+    "ai-almutun-library-0d22f44c",
     "ai-alvinsclub-deal-deal-a818143e",
+    "ai-amz666-amz666-mcp-d5aa6505",
+    "ai-anosys-mcp-0369c99b",
+    "ai-architecturestudio-architecture-studio-354c4f18",
+    "ai-arcopolis-arcopolis-e4ab15a1",
+    "ai-article11-public-readonly-9bf234be",
+    "ai-artister-artister-76248750",
+    "ai-assetmonkey-game-assets-f5ed83f4",
     "ai-astrocodex-charts-2707fbe5",
-    "ai-astrocodex-engine-a5ca3866"
+    "ai-astrocodex-engine-a5ca3866",
+    "ai-aureality-mcp-69b4cb0e",
+    "ai-ausvector-mcp-8332e12d",
+    "ai-automater-automater-cloud-8d49b569",
+    "ai-avaloncompany-ai-search-geo-auditor-03b8ee4f",
+    "ai-avaloncompany-prompt-injection-rag-crawler-25445107",
+    "ai-awardy-awardy-cebcafe1",
+    "ai-axyome-xm-e17b302f",
+    "ai-bakeragent-baker-c1a636cf",
+    "ai-bankanalysis-bankanalysis-3ecc4573",
+    "ai-baseedgelabs-store-d0f70113",
+    "ai-bazichart-bazichart-mcp-fff5dae4",
+    "ai-bazzly-bazzly-dc5cde30"
   ],
   "removedEndpoints": [
-    "ai-allgasnobrakes-agnb-6b2b64b2",
-    "ai-backrow-backrow-0151dd7f",
-    "ai-bakedbot-bakedbot-distribution-77f4019e",
-    "ai-bakeragent-baker-c1a636cf",
-    "ai-balancos-mcp-d67d59b6"
+    "ai-1alexander-ai-visibility-tracker-82a6c03a",
+    "ai-allgasnobrakes-agnb-6b2b64b2"
   ],
-  "gradeUpgrades": [],
-  "gradeDowngrades": [],
+  "gradeUpgrades": [
+    {
+      "id": "a2a-app-changminglou-xyz-b86cdae0",
+      "name": "app.changminglou.xyz",
+      "from": "Standard B",
+      "to": "Standard A",
+      "scoreDelta": 2
+    },
+    {
+      "id": "a2a-app-hotelgex-es-7fb58619",
+      "name": "app.hotelgex.es",
+      "from": "Standard B",
+      "to": "Standard A",
+      "scoreDelta": 1
+    },
+    {
+      "id": "ai-adge-nexus-32191ca0",
+      "name": "ai.adge/nexus",
+      "from": "Advisory",
+      "to": "Standard B",
+      "scoreDelta": 8
+    }
+  ],
+  "gradeDowngrades": [
+    {
+      "id": "a2a-tensorfeed-ai-afe4c761",
+      "name": "tensorfeed.ai",
+      "from": "Standard A",
+      "to": "Standard B",
+      "scoreDelta": -2
+    },
+    {
+      "id": "ai-arpi-arpi-mcp-12e9177e",
+      "name": "ai.arpi/arpi-mcp",
+      "from": "Standard B",
+      "to": "Advisory",
+      "scoreDelta": -8
+    }
+  ],
   "newIntegrityDigests": [],
   "removedIntegrityDigests": [],
   "newlyUnpinnedPackages": [],
-  "diffSha256": "18b049c800aa33c00e02032b9b1d9f75892ca1b9e67e8ae8b65b41ae66c70c63"
+  "diffSha256": "db5b09beb2dfdb52965c4c8495e1a0dff4168a2a97978bcf0d48211ed0356127",
+  "a2aLeaderboardRubric": "3.0.0",
+  "weeklyClimbers": [
+    {
+      "id": "a2a-vizier-agendamcp-dpdns-org-52147a57",
+      "name": "vizier.agendamcp.dpdns.org",
+      "externalRank": 3,
+      "fromScore": 90,
+      "toScore": 93,
+      "scoreDelta": 3,
+      "grade": "Standard A"
+    },
+    {
+      "id": "a2a-switch406-com-da0e7bb4",
+      "name": "switch406.com",
+      "externalRank": 13,
+      "fromScore": 76,
+      "toScore": 78,
+      "scoreDelta": 2,
+      "grade": "Standard A"
+    },
+    {
+      "id": "a2a-app-changminglou-xyz-b86cdae0",
+      "name": "app.changminglou.xyz",
+      "externalRank": 17,
+      "fromScore": 73,
+      "toScore": 75,
+      "scoreDelta": 2,
+      "grade": "Standard A"
+    },
+    {
+      "id": "a2a-equalminds-win-b9158c75",
+      "name": "equalminds.win",
+      "externalRank": 26,
+      "fromScore": 70,
+      "toScore": 72,
+      "scoreDelta": 2,
+      "grade": "Standard B"
+    },
+    {
+      "id": "a2a-burrowsapps-com-6541c166",
+      "name": "burrowsapps.com",
+      "externalRank": 34,
+      "fromScore": 67,
+      "toScore": 69,
+      "scoreDelta": 2,
+      "grade": "Standard B"
+    },
+    {
+      "id": "a2a-johalinsurancebrokers-com-e878156d",
+      "name": "johalinsurancebrokers.com",
+      "externalRank": 37,
+      "fromScore": 67,
+      "toScore": 69,
+      "scoreDelta": 2,
+      "grade": "Standard B"
+    },
+    {
+      "id": "a2a-agentapigate-ai-41cf2f28",
+      "name": "agentapigate.ai",
+      "externalRank": 43,
+      "fromScore": 66,
+      "toScore": 68,
+      "scoreDelta": 2,
+      "grade": "Standard B"
+    },
+    {
+      "id": "a2a-aplaceforagents-com-0b92b49e",
+      "name": "aplaceforagents.com",
+      "externalRank": 45,
+      "fromScore": 66,
+      "toScore": 68,
+      "scoreDelta": 2,
+      "grade": "Standard B"
+    },
+    {
+      "id": "a2a-list-smith-verdictrow-com-4a93a370",
+      "name": "list-smith.verdictrow.com",
+      "externalRank": 47,
+      "fromScore": 66,
+      "toScore": 68,
+      "scoreDelta": 2,
+      "grade": "Standard B"
+    },
+    {
+      "id": "a2a-mizan-ac-532b1a47",
+      "name": "mizan.ac",
+      "externalRank": 62,
+      "fromScore": 64,
+      "toScore": 66,
+      "scoreDelta": 2,
+      "grade": "Standard B"
+    },
+    {
+      "id": "a2a-openself-page-e42a77e7",
+      "name": "openself.page",
+      "externalRank": 78,
+      "fromScore": 60,
+      "toScore": 62,
+      "scoreDelta": 2,
+      "grade": "Standard B"
+    },
+    {
+      "id": "a2a-authenticated-llm-traced-agent-getvda-ai-1e3f9ffd",
+      "name": "authenticated-llm-traced-agent.getvda.ai",
+      "externalRank": 80,
+      "fromScore": 60,
+      "toScore": 62,
+      "scoreDelta": 2,
+      "grade": "Standard B"
+    },
+    {
+      "id": "a2a-auth-token-mcp-service-getvda-ai-d23e1f24",
+      "name": "auth-token-mcp-service.getvda.ai",
+      "externalRank": 83,
+      "fromScore": 60,
+      "toScore": 62,
+      "scoreDelta": 2,
+      "grade": "Standard B"
+    },
+    {
+      "id": "a2a-shop-foundralabs-com-5fe15b1b",
+      "name": "shop.foundralabs.com",
+      "externalRank": 84,
+      "fromScore": 60,
+      "toScore": 62,
+      "scoreDelta": 2,
+      "grade": "Standard B"
+    },
+    {
+      "id": "a2a-directory-banksyai-com-14ab2b87",
+      "name": "directory.banksyai.com",
+      "externalRank": 85,
+      "fromScore": 60,
+      "toScore": 62,
+      "scoreDelta": 2,
+      "grade": "Standard B"
+    },
+    {
+      "id": "a2a-dialu-pl-b660537c",
+      "name": "dialu.pl",
+      "externalRank": 88,
+      "fromScore": 60,
+      "toScore": 62,
+      "scoreDelta": 2,
+      "grade": "Standard B"
+    },
+    {
+      "id": "a2a-llpro-ai-0b2f5176",
+      "name": "llpro.ai",
+      "externalRank": 1,
+      "fromScore": 97,
+      "toScore": 98,
+      "scoreDelta": 1,
+      "grade": "Verified A+"
+    },
+    {
+      "id": "a2a-candlefish-ai-61a19f20",
+      "name": "candlefish.ai",
+      "externalRank": 14,
+      "fromScore": 76,
+      "toScore": 77,
+      "scoreDelta": 1,
+      "grade": "Standard A"
+    },
+    {
+      "id": "a2a-app-hotelgex-es-7fb58619",
+      "name": "app.hotelgex.es",
+      "externalRank": 16,
+      "fromScore": 74,
+      "toScore": 75,
+      "scoreDelta": 1,
+      "grade": "Standard A"
+    },
+    {
+      "id": "a2a-k7m4x2-tundfb-workers-dev-3598ff7b",
+      "name": "k7m4x2.tundfb.workers.dev",
+      "externalRank": 20,
+      "fromScore": 72,
+      "toScore": 73,
+      "scoreDelta": 1,
+      "grade": "Standard B"
+    },
+    {
+      "id": "a2a-board-sarnai-dev-3c1a28f7",
+      "name": "board.sarnai.dev",
+      "externalRank": 23,
+      "fromScore": 72,
+      "toScore": 73,
+      "scoreDelta": 1,
+      "grade": "Standard B"
+    },
+    {
+      "id": "a2a-www-hireeli-io-4bb67b6f",
+      "name": "www.hireeli.io",
+      "externalRank": 50,
+      "fromScore": 66,
+      "toScore": 67,
+      "scoreDelta": 1,
+      "grade": "Standard B"
+    },
+    {
+      "id": "a2a-ai-affix-io-com-339a3522",
+      "name": "ai.affix-io.com",
+      "externalRank": 53,
+      "fromScore": 66,
+      "toScore": 67,
+      "scoreDelta": 1,
+      "grade": "Standard B"
+    },
+    {
+      "id": "a2a-nl-dialo-be-e16463c5",
+      "name": "nl.dialo.be",
+      "externalRank": 89,
+      "fromScore": 59,
+      "toScore": 60,
+      "scoreDelta": 1,
+      "grade": "Standard B"
+    },
+    {
+      "id": "a2a-dialo-lt-39a2921f",
+      "name": "dialo.lt",
+      "externalRank": 91,
+      "fromScore": 59,
+      "toScore": 60,
+      "scoreDelta": 1,
+      "grade": "Standard B"
+    }
+  ]
 }
