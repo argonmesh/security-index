@@ -1,0 +1,32 @@
+name: Add A2A Endpoint to Leaderboard
+description: Submit a public HTTPS A2A AgentCard endpoint for fair passive scoring (0 fees, 0 PQC penalty)
+title: "[A2A Listing]: <domain or agent name>"
+labels: ["a2a-listing", "needs-scan"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Submit any public HTTPS endpoint serving `/.well-known/agent-card.json`.
+        Scoring is 100% passive, reproducible, and **never penalizes endpoints without post-quantum signatures**.
+        First-party ArgonMesh/Khoa Phan entries are excluded from external rankings (`#1..#N`).
+  - type: input
+    id: origin
+    attributes:
+      label: Public HTTPS Origin URL
+      placeholder: https://agent.example.com
+    validations:
+      required: true
+  - type: input
+    id: repo
+    attributes:
+      label: Public Source Repository or Docs URL (optional)
+      placeholder: https://github.com/org/my-a2a-agent
+    validations:
+      required: false
+  - type: input
+    id: contact
+    attributes:
+      label: Maintainer Handle or Email (optional)
+      placeholder: "@maintainer"
+    validations:
+      required: false

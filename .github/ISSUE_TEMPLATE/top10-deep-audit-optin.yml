@@ -1,0 +1,67 @@
+name: Top 10 A2A Deep Audit Award (Opt-In)
+description: Enroll a Top 10 ranked external A2A repo in ArgonMesh's free, written, HackerOne-style white-box & sandbox security audit
+title: "[Top 10 Audit Opt-In]: <domain or org/repo>"
+labels: ["top10-audit-optin", "coordinated-disclosure"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Free **1–2 slots/month** coordinated security review for **External A2A Leaderboard `#1–#10`** endpoints (`argonmesh.com/index/a2a/`).
+        **Strict Safe Harbor:** ArgonMesh NEVER fuzzes or tests unapproved production servers. Testing is limited strictly to **public source repositories** and/or **isolated local/Docker/staging targets** you authorize below.
+        All findings are delivered **privately** (GitHub Security Advisory or security email) under a **90-day Coordinated Disclosure** policy.
+  - type: input
+    id: domain
+    attributes:
+      label: Ranked A2A Endpoint Domain & Current Rank
+      placeholder: "e.g. llpro.ai (Rank #1)"
+    validations:
+      required: true
+  - type: input
+    id: repo
+    attributes:
+      label: In-Scope Public Repository URL (White-Box Audit)
+      placeholder: https://github.com/org/a2a-server
+    validations:
+      required: true
+  - type: input
+    id: out_of_scope
+    attributes:
+      label: Out-of-Scope Assets (explicit exclusions)
+      placeholder: "e.g. Production databases, third-party APIs, billing hosts, DoS/load tests"
+    validations:
+      required: true
+  - type: dropdown
+    id: test_mode
+    attributes:
+      label: Authorized Dynamic Testing Environment
+      options:
+        - White-box public repo + local Docker/sandbox clone ONLY (no remote traffic)
+        - White-box repo + dedicated staging URL (list host below)
+        - White-box static review only
+    validations:
+      required: true
+  - type: input
+    id: staging_url
+    attributes:
+      label: Optional Staging URL (leave blank if local sandbox only)
+      placeholder: https://staging-a2a.example.com
+    validations:
+      required: false
+  - type: input
+    id: disclosure_channel
+    attributes:
+      label: Private Disclosure Channel (GHSA or security email)
+      placeholder: "GHSA on repo OR security@example.com"
+    validations:
+      required: true
+  - type: checkboxes
+    id: authorization
+    attributes:
+      label: Written Authorization & Coordinated Disclosure Agreement
+      options:
+        - label: I am an authorized maintainer/owner of the repository and domain listed above.
+          required: true
+        - label: I authorize ArgonMesh to perform passive white-box review and isolated sandbox verification within the declared scope (zero production DoS/fuzzing/phishing).
+          required: true
+        - label: I understand findings are reported privately (12h triage SLA, 90-day disclosure window) and public badges are issued only after fixes are verified.
+          required: true
