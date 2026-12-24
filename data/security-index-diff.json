@@ -1,43 +1,54 @@
 {
   "schemaVersion": "2.1.0",
   "rubricVersion": "2.0.0",
-  "generatedAt": "2026-12-23T03:58:22Z",
-  "previousGeneratedAt": "2026-12-22T04:49:28Z",
-  "previousSummarySha256": "14865054ad72dce53de82100e269e1a864f371511852fa3d4aa34981585fe9b6",
-  "currentSummarySha256": "d1fda8d56c102363a16076df3b63ecc533bc17c38bfd03c6a3f09dbe6afa1143",
+  "generatedAt": "2026-12-24T04:03:07Z",
+  "previousGeneratedAt": "2026-12-23T03:58:22Z",
+  "previousSummarySha256": "d1fda8d56c102363a16076df3b63ecc533bc17c38bfd03c6a3f09dbe6afa1143",
+  "currentSummarySha256": "c4aadcf602e23af717fe2481f8e85fea8442acb74b4f3b5732e9ee7dd081ddb7",
   "counts": {
-    "totalCurrent": 524,
-    "added": 4,
-    "removed": 4,
+    "totalCurrent": 523,
+    "added": 5,
+    "removed": 6,
     "gradeUpgrades": 0,
-    "gradeDowngrades": 0,
+    "gradeDowngrades": 1,
     "newIntegrityDigests": 0,
     "removedIntegrityDigests": 0,
     "newlyUnpinnedPackages": 0
   },
   "gradeDelta": {
-    "Verified A+": 1,
+    "Verified A+": 0,
     "Standard A": 0,
-    "Standard B": 1,
-    "Advisory": -2,
+    "Standard B": -6,
+    "Advisory": 5,
     "Unverified Metadata": 0
   },
   "addedEndpoints": [
-    "academy-pokerayou-cobblemon-data-5ba63487",
-    "agency-captivation-captivation-agency-8886ea3d",
-    "ai-3droomdesign-3droomdesign-mcp-98d91b77",
-    "ai-ataccama-dataservices-data-services-d0d6ef0b"
+    "aero-nerd-data-753a4c94",
+    "agency-synapsea-ads-60b06d1d",
+    "ai-adray-adray-193368b1",
+    "ai-agent44-mcp-4fa45812",
+    "ai-askmiles-wallet-bb4441ff"
   ],
   "removedEndpoints": [
-    "ai-b77-ai-media-studio-a8d2bf16",
-    "ai-b77-apple-search-ads-d715b57e",
-    "ai-b77-chess-results-a3b69c08",
-    "ai-b77-feedback-63506631"
+    "ai-augmentev-paseo-c274d7c5",
+    "ai-axyome-xm-e17b302f",
+    "ai-ayewatch-monitors-6033a8ac",
+    "ai-azlex-azlex-3a504ab3",
+    "ai-azquo-azquo-b5a5fe39",
+    "ai-azwell-apps-cytric-cytrix-c65709c0"
   ],
   "gradeUpgrades": [],
-  "gradeDowngrades": [],
+  "gradeDowngrades": [
+    {
+      "id": "ai-allgas-mcp-e57dffa6",
+      "name": "ai.allgas/mcp",
+      "from": "Standard B",
+      "to": "Advisory",
+      "scoreDelta": -8
+    }
+  ],
   "newIntegrityDigests": [],
   "removedIntegrityDigests": [],
   "newlyUnpinnedPackages": [],
-  "diffSha256": "da6168366cd7362ea41edc5207c2bfd5312ff7abea196f6622ba16fdefaf94fa"
+  "diffSha256": "9b424d86a72cc0f20e8f84b7d866a60ec49e876c6eb69815fd37a2d3ca964083"
 }
