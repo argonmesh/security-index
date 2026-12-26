@@ -1,14 +1,14 @@
 {
   "schemaVersion": "2.1.0",
   "rubricVersion": "2.0.0",
-  "generatedAt": "2026-12-25T03:49:55Z",
-  "previousGeneratedAt": "2026-12-24T04:03:07Z",
-  "previousSummarySha256": "c4aadcf602e23af717fe2481f8e85fea8442acb74b4f3b5732e9ee7dd081ddb7",
-  "currentSummarySha256": "662168fd8367c1ec1dea5944e28797a765c3a27bc64a022462bc47ff476a49b5",
+  "generatedAt": "2026-12-26T03:47:14Z",
+  "previousGeneratedAt": "2026-12-25T03:49:55Z",
+  "previousSummarySha256": "662168fd8367c1ec1dea5944e28797a765c3a27bc64a022462bc47ff476a49b5",
+  "currentSummarySha256": "d7ea1388fedce40df1a33d03c6b8b09e27645e7f93967dada1befeb7c426539c",
   "counts": {
-    "totalCurrent": 520,
-    "added": 4,
-    "removed": 7,
+    "totalCurrent": 515,
+    "added": 6,
+    "removed": 11,
     "gradeUpgrades": 0,
     "gradeDowngrades": 0,
     "newIntegrityDigests": 0,
@@ -18,29 +18,35 @@
   "gradeDelta": {
     "Verified A+": 0,
     "Standard A": 0,
-    "Standard B": 1,
-    "Advisory": -4,
+    "Standard B": -5,
+    "Advisory": 0,
     "Unverified Metadata": 0
   },
   "addedEndpoints": [
-    "ai-1mv-1mv-2d711d97",
-    "ai-agent-reach-agent-reach-5ef77408",
-    "ai-alwaysright-alwaysright-aa368ef7",
-    "ai-asientos-asientos-92a173ee"
+    "ae-brainy-chef-recipes-d5df4e7b",
+    "ae-lipslay-concierge-4c73da9a",
+    "ai-aizona-directory-03504f6e",
+    "ai-ariko-ariko-75a94421",
+    "ai-askmycal-calendar-00f4bdfb",
+    "ai-astra3d-astra3d-163ea1b8"
   ],
   "removedEndpoints": [
-    "ai-avlira-back-office-a128e91b",
-    "ai-awardcast-federal-contracts-9c16e836",
-    "ai-awardy-awardy-cebcafe1",
-    "ai-awen-awen-c7fde997",
-    "ai-awraiter-telegram-ae5681b7",
-    "ai-axad-language-tutor-21dc318c",
-    "ai-axonagentic-neuroautomata-04f4cad8"
+    "ai-autotracks-autotracks-a24ad85b",
+    "ai-autovox-autovox-fddfe63f",
+    "ai-autron-autron-051de4db",
+    "ai-auxen-auxen-98650f21",
+    "ai-avaloncompany-ai-search-geo-auditor-03b8ee4f",
+    "ai-avaloncompany-prompt-injection-rag-crawler-25445107",
+    "ai-avaloncompany-web-content-url-tools-2dd9333e",
+    "ai-avalonx-signal-4c9c335d",
+    "ai-avasis-agents-avasis-8def6e46",
+    "ai-avasis-quant-research-ab238a67",
+    "ai-aviado-health-842c20ed"
   ],
   "gradeUpgrades": [],
   "gradeDowngrades": [],
   "newIntegrityDigests": [],
   "removedIntegrityDigests": [],
   "newlyUnpinnedPackages": [],
-  "diffSha256": "d50b917862a69e5ab3ee5eddddba0f073e67ad5a52c87522b724833344aab85f"
+  "diffSha256": "ee2166f009833928918a9a7547620e2b7681c865d67a091acba656dccbe4a404"
 }
