@@ -1,16 +1,16 @@
 {
   "schemaVersion": "2.1.0",
   "rubricVersion": "2.0.0",
-  "generatedAt": "2026-12-29T05:15:10Z",
-  "previousGeneratedAt": "2026-12-28T03:51:49Z",
-  "previousSummarySha256": "164c9b9ce271b6c81770b20d783a32ad378a2f944d3c66a26ab275a75b3360a5",
-  "currentSummarySha256": "992e256f4cbb3022d4ee55d81f2cd92b89e86b67e01f1e147f0260c53d3f227e",
+  "generatedAt": "2026-12-30T04:05:24Z",
+  "previousGeneratedAt": "2026-12-29T05:15:10Z",
+  "previousSummarySha256": "992e256f4cbb3022d4ee55d81f2cd92b89e86b67e01f1e147f0260c53d3f227e",
+  "currentSummarySha256": "eba9864365a8778e6abf7b1f1e9f023881588a5f6bd7d52e72af41d992615fed",
   "counts": {
     "totalCurrent": 514,
-    "added": 5,
-    "removed": 10,
+    "added": 6,
+    "removed": 6,
     "gradeUpgrades": 0,
-    "gradeDowngrades": 0,
+    "gradeDowngrades": 1,
     "newIntegrityDigests": 0,
     "removedIntegrityDigests": 0,
     "newlyUnpinnedPackages": 0
@@ -18,33 +18,38 @@
   "gradeDelta": {
     "Verified A+": 0,
     "Standard A": 0,
-    "Standard B": 0,
-    "Advisory": -5,
+    "Standard B": -4,
+    "Advisory": 4,
     "Unverified Metadata": 0
   },
   "addedEndpoints": [
-    "ac-anticheat-ocean-anticheat-d3e559fb",
-    "ac-newscience-biotech-licensing-deals-2026-db968775",
-    "ac-newscience-expected-trial-results-264defd7",
-    "ac-newscience-nct-to-pubmed-75ea4afe",
-    "ai-ainativeoperators-designbook-701e2814"
+    "ac-newscience-biotech-fund-holdings-51253a5d",
+    "ac-newscience-biotechs-seeking-partners-5eb23898",
+    "ac-newscience-clinical-trial-leads-9869b4f7",
+    "agency-tripwire-retainer-calculator-3f88e634",
+    "ai-ammune-public-product-info-8ea00913",
+    "ai-artistik-artistik-e77f3d7c"
   ],
   "removedEndpoints": [
-    "ai-ainativeoperators-design-hub-01f8ab27",
-    "ai-atomindustries-agent-channel-206b0295",
-    "ai-atomsell-atomsell-ba01f2f7",
-    "ai-atomtechnologies-agent-channel-7609d072",
-    "ai-attestari-attestari-e9da8928",
-    "ai-audiomap-audiomap-225d6dfc",
-    "ai-audiopod-audiopod-core-52b4eabc",
-    "ai-audiopod-audiopod-d51ac8e1",
-    "ai-audo-audo-01798458",
-    "ai-augenix-build-419661f2"
+    "ai-atlaso-mcp-013d4c90",
+    "ai-atlaspad-atlaspad-314ba887",
+    "ai-atlasverified-atlas-mcp-e4c96a96",
+    "ai-atlier-project-desk-629c2a32",
+    "ai-atmark-atmark-72084c55",
+    "ai-atmy-air-quality-e74cd894"
   ],
   "gradeUpgrades": [],
-  "gradeDowngrades": [],
+  "gradeDowngrades": [
+    {
+      "id": "ac-newscience-drugs-in-development-7ae2a5f1",
+      "name": "ac.newscience/drugs-in-development",
+      "from": "Standard B",
+      "to": "Advisory",
+      "scoreDelta": -8
+    }
+  ],
   "newIntegrityDigests": [],
   "removedIntegrityDigests": [],
   "newlyUnpinnedPackages": [],
-  "diffSha256": "af67e8ce8f496a046de9cc6fe03a5f64a760b66a1527053383880a11d7b3412f"
+  "diffSha256": "a4b2034f2cf6b7f24c6650273ec4d6a218fb6c9527936d662f22b86e9a40540a"
 }
