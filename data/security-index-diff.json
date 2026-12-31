@@ -1,14 +1,14 @@
 {
   "schemaVersion": "2.1.0",
   "rubricVersion": "2.0.0",
-  "generatedAt": "2026-12-30T04:05:24Z",
-  "previousGeneratedAt": "2026-12-29T05:15:10Z",
-  "previousSummarySha256": "992e256f4cbb3022d4ee55d81f2cd92b89e86b67e01f1e147f0260c53d3f227e",
-  "currentSummarySha256": "eba9864365a8778e6abf7b1f1e9f023881588a5f6bd7d52e72af41d992615fed",
+  "generatedAt": "2026-12-31T04:16:56Z",
+  "previousGeneratedAt": "2026-12-30T04:05:24Z",
+  "previousSummarySha256": "eba9864365a8778e6abf7b1f1e9f023881588a5f6bd7d52e72af41d992615fed",
+  "currentSummarySha256": "fd0e729829cf25e27b344fd5a829221edf37d6a53167e5ba063590bdacbd5668",
   "counts": {
     "totalCurrent": 514,
-    "added": 6,
-    "removed": 6,
+    "added": 7,
+    "removed": 7,
     "gradeUpgrades": 0,
     "gradeDowngrades": 1,
     "newIntegrityDigests": 0,
@@ -18,31 +18,33 @@
   "gradeDelta": {
     "Verified A+": 0,
     "Standard A": 0,
-    "Standard B": -4,
-    "Advisory": 4,
+    "Standard B": 0,
+    "Advisory": 0,
     "Unverified Metadata": 0
   },
   "addedEndpoints": [
-    "ac-newscience-biotech-fund-holdings-51253a5d",
-    "ac-newscience-biotechs-seeking-partners-5eb23898",
-    "ac-newscience-clinical-trial-leads-9869b4f7",
-    "agency-tripwire-retainer-calculator-3f88e634",
-    "ai-ammune-public-product-info-8ea00913",
-    "ai-artistik-artistik-e77f3d7c"
+    "ac-newscience-scientific-discovery-evaluator-97c39291",
+    "agency-ds-ai-market-2e53209f",
+    "ai-4lines-3d-floor-plans-39d6c55a",
+    "ai-adcue-adcue-fee7e8ba",
+    "ai-alphamomentum-market-data-93c32f39",
+    "ai-apstory-apstorymq-31eba7e5",
+    "ai-ashrama-ai-ashrama-63b09610"
   ],
   "removedEndpoints": [
-    "ai-atlaso-mcp-013d4c90",
-    "ai-atlaspad-atlaspad-314ba887",
-    "ai-atlasverified-atlas-mcp-e4c96a96",
-    "ai-atlier-project-desk-629c2a32",
-    "ai-atmark-atmark-72084c55",
-    "ai-atmy-air-quality-e74cd894"
+    "ai-ataccama-dataservices-data-services-d0d6ef0b",
+    "ai-atako-mcp-4c9b4be1",
+    "ai-atalay-mcp-edf9784d",
+    "ai-atdev-supershopping-7d05766f",
+    "ai-athaus-immobiliensuche-86a64d2b",
+    "ai-athaus-makler-be68f884",
+    "ai-athenahq-mcp-3d18a919"
   ],
   "gradeUpgrades": [],
   "gradeDowngrades": [
     {
-      "id": "ac-newscience-drugs-in-development-7ae2a5f1",
-      "name": "ac.newscience/drugs-in-development",
+      "id": "ac-newscience-clinical-evidence-1c05c9de",
+      "name": "ac.newscience/clinical-evidence",
       "from": "Standard B",
       "to": "Advisory",
       "scoreDelta": -8
@@ -51,5 +53,5 @@
   "newIntegrityDigests": [],
   "removedIntegrityDigests": [],
   "newlyUnpinnedPackages": [],
-  "diffSha256": "a4b2034f2cf6b7f24c6650273ec4d6a218fb6c9527936d662f22b86e9a40540a"
+  "diffSha256": "057479d98739ddaaeb7d677234ab1039aa8485c5dffe8c3e57192d2311e4d2be"
 }
